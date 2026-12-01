@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2ede5">
+<title>Aishall Travel | Collecting Places, Capturing Stories</title>
+<meta name="description" content="A travel photography journal by Aishall Travel. Exploring landscapes, destinations and stories through photography, reels and drone films.">
+
+<style>
+:root {
+  --paper: #f2ede5;
+  --ink: #292923;
+  --muted: #827c72;
+  --line: #d9d1c6;
+  --accent: #987b5d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+a { color: inherit; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(242,237,229,.97);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 5%;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.logo {
+  font: 27px Georgia, serif;
+  white-space: nowrap;
+}
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+nav a {
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #655f56;
+  padding: 8px 0;
+}
+nav a:hover, nav a:focus {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 9%;
+  background: linear-gradient(120deg,#b6aa99,#68746f,#354c4e);
+  color: white;
+}
+.hero-content { max-width: 780px; }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font: normal clamp(48px,8vw,100px)/1.05 Georgia,serif;
+  margin: 25px 0;
+}
+.hero p {
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+.text-section { padding: 80px 7%; }
+.intro {
+  max-width: 750px;
+  font: 30px/1.5 Georgia,serif;
+}
+.section-heading {
+  margin-bottom: 35px;
+}
+.section-heading h2 {
+  font: normal clamp(36px,5vw,54px) Georgia,serif;
+  margin: 12px 0;
+}
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.destinations {
+  padding: 75px 5%;
+  border-top: 1px solid var(--line);
+}
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.destination-card {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 22px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(145deg,#a99984,#4f625d);
+  transition: filter .2s;
+}
+.destination-card:nth-child(3n+2) {
+  background: linear-gradient(145deg,#a5b2b4,#50636a);
+}
+.destination-card:nth-child(3n) {
+  background: linear-gradient(145deg,#c3a17d,#775d49);
+}
+.destination-card:hover { filter: brightness(.85); }
+.destination-card small {
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+.destination-card h3 {
+  font: 32px Georgia,serif;
+  margin: 10px 0 0;
+}
+.gallery-section {
+  padding: 75px 5%;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 85px;
+}
+.gallery-grid {
+  columns: 3;
+  column-gap: 14px;
+}
+.photo {
+  width: 100%;
+  padding: 0;
+  margin: 0 0 14px;
+  border: 0;
+  display: block;
+  background: transparent;
+  break-inside: avoid;
+  cursor: zoom-in;
+  text-align: left;
+}
+.photo-art {
+  min-height: 210px;
+  display: flex;
+  align-items: end;
+  padding: 18px;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  background: linear-gradient(145deg,#b9a48c,#576c66);
+}
+.photo:nth-child(3n+2) .photo-art {
+  min-height: 320px;
+  background: linear-gradient(145deg,#9aadb0,#52636a);
+}
+.photo:nth-child(3n) .photo-art {
+  min-height: 245px;
+  background: linear-gradient(145deg,#c3a17c,#725a49);
+}
+.photo:hover { opacity: .85; }
+.photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.drone-section {
+  background: #303832;
+  color: var(--paper);
+}
+.drone-section .section-heading p { color: #c7c0b5; }
+.reels-section { background: #e8e0d5; }
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.reel-placeholder {
+  aspect-ratio: 9 / 16;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 20px;
+  color: white;
+  background: linear-gradient(155deg,#9baaa5,#344d4c);
+}
+.reel-placeholder:nth-child(2) {
+  background: linear-gradient(155deg,#b7a18c,#675344);
+}
+.reel-placeholder:nth-child(3) {
+  background: linear-gradient(155deg,#9aadb0,#4e626b);
+}
+.reel-placeholder span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.reel-placeholder h3 {
+  font: 24px Georgia,serif;
+}
+.about-section {
+  text-align: center;
+  padding: 100px 8%;
+}
+.about-section p {
+  max-width: 650px;
+  margin: 20px auto;
+  color: var(--muted);
+  font: 19px/1.8 Georgia,serif;
+}
+.contact-section {
+  text-align: center;
+  padding: 70px 5%;
+  background: #e8e0d5;
+}
+.contact-section h2 {
+  font: 42px Georgia,serif;
+}
+.contact-section a {
+  color: var(--accent);
+  text-decoration: none;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 28px 5%;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 55px;
+  background: rgba(20,20,18,.96);
+  color: white;
+}
+#lightbox.open { display: flex; }
+#lightbox-content {
+  max-width: 90%;
+  max-height: 80vh;
+  text-align: center;
+}
+#lightbox-content img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+#lightbox-caption {
+  margin-top: 12px;
+  font: 17px Georgia,serif;
+}
+.lightbox-button {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+  padding: 12px;
+}
+#close { top: 12px; right: 20px; }
+#previous { left: 10px; }
+#next { right: 10px; }
+@media(max-width:800px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav { justify-content: flex-start; gap: 15px; }
+  .destination-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-grid { columns: 2; }
+  .reel-grid { grid-template-columns: repeat(2,1fr); }
+  .hero { min-height: 480px; }
+}
+@media(max-width:480px) {
+  .destination-grid { grid-template-columns: 1fr 1fr; }
+  .destination-card { min-height: 180px; }
+  .gallery-grid { columns: 2; }
+  .reel-grid { grid-template-columns: 1fr 1fr; }
+  nav { gap: 12px; }
+  nav a { font-size: 9px; }
+  .hero { min-height: 400px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Aishall Travel</div>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#photography">PHOTOGRAPHY</a>
+      <a href="#reels">REELS</a>
+      <a href="#drone">DRONE</a>
+      <a href="#destinations">DESTINATIONS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">A TRAVEL PHOTOGRAPHY JOURNAL</span>
+    <h1>Collecting places,<br>capturing stories.</h1>
+    <p>LANDSCAPES · ROAD TRIPS · MOMENTS</p>
+  </div>
+</section>
+
+<section class="text-section">
+  <span class="eyebrow">WELCOME TO AISHALL TRAVEL</span>
+  <p class="intro">A visual journal of places explored, landscapes discovered and moments worth remembering.</p>
+</section>
+
+<section class="destinations" id="destinations">
+  <div class="section-heading">
+    <span class="eyebrow">EXPLORE THE JOURNEY</span>
+    <h2>Destinations</h2>
+    <p>Explore each collection through photographs and stories.</p>
+  </div>
+  <div class="destination-grid">
+    <a class="destination-card" href="#utah"><small>01 / USA</small><h3>Utah</h3></a>
+    <a class="destination-card" href="#switzerland"><small>02 / EUROPE</small><h3>Switzerland</h3></a>
+    <a class="destination-card" href="#oregon"><small>03 / USA</small><h3>Oregon</h3></a>
+    <a class="destination-card" href="#alaska"><small>04 / USA</small><h3>Alaska</h3></a>
+    <a class="destination-card" href="#yellowstone"><small>05 / USA</small><h3>Yellowstone</h3></a>
+    <a class="destination-card" href="#grand-teton"><small>06 / USA</small><h3>Grand Teton</h3></a>
+    <a class="destination-card" href="#banff"><small>07 / CANADA</small><h3>Banff</h3></a>
+    <a class="destination-card" href="#glacier"><small>08 / USA</small><h3>Glacier National Park</h3></a>
+    <a class="destination-card" href="#sedona"><small>09 / USA</small><h3>Sedona</h3></a>
+    <a class="destination-card" href="#whistler"><small>10 / CANADA</small><h3>Whistler</h3></a>
+    <a class="destination-card" href="#colorado"><small>11 / USA</small><h3>Colorado</h3></a>
+    <a class="destination-card" href="#santa-fe"><small>12 / USA</small><h3>Santa Fe</h3></a>
+  </div>
+</section>
+
+<div id="galleries"></div>
+
+<section class="gallery-section reels-section" id="reels">
+  <div class="section-heading">
+    <span class="eyebrow">MOVING MOMENTS</span>
+    <h2>Travel Reels</h2>
+    <p>Short films and moving memories from the road. Video embeds will be added here.</p>
+  </div>
+  <div class="reel-grid">
+    <div class="reel-placeholder"><span>REEL 01</span><h3>Mountain moments</h3></div>
+    <div class="reel-placeholder"><span>REEL 02</span><h3>Road trip stories</h3></div>
+    <div class="reel-placeholder"><span>REEL 03</span><h3>Places in motion</h3></div>
+  </div>
+</section>
+
+<section class="gallery-section drone-section" id="drone">
+  <div class="section-heading">
+    <span class="eyebrow">A DIFFERENT PERSPECTIVE</span>
+    <h2>Drone Stories</h2>
+    <p>Aerial photographs and cinematic views from above.</p>
+  </div>
+  <div class="gallery-grid" id="drone-grid"></div>
+</section>
+
+<section class="about-section" id="about">
+  <span class="eyebrow">BEHIND THE LENS</span>
+  <h2>About Aishall Travel</h2>
+  <p>A personal collection of travel photographs, reels and aerial perspectives. Exploring landscapes, discovering new places and preserving the moments along the way.</p>
+</section>
+
+<section class="contact-section" id="contact">
+  <span class="eyebrow">LET'S CONNECT</span>
+  <h2>Stay in touch</h2>
+  <p>Follow the journey and discover more travel stories.</p>
+  <a href="https://www.instagram.com/aishalltravel/" target="_blank" rel="noopener">INSTAGRAM · @aishalltravel</a>
+</section>
+</main>
+
+<footer>
+  <span>AISHALL TRAVEL</span>
+  <span>COLLECTING PLACES, CAPTURING STORIES.</span>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-button" id="close" aria-label="Close">×</button>
+  <button class="lightbox-button" id="previous" aria-label="Previous photo">‹</button>
+  <div id="lightbox-content">
+    <div id="lightbox-caption"></div>
+  </div>
+  <button class="lightbox-button" id="next" aria-label="Next photo">›</button>
+</div>
+
+<script>
+const places = [
+  ["utah","Utah"],["switzerland","Switzerland"],
+  ["oregon","Oregon"],["alaska","Alaska"],
+  ["yellowstone","Yellowstone"],["grand-teton","Grand Teton"],
+  ["banff","Banff"],["glacier","Glacier National Park"],
+  ["sedona","Sedona"],["whistler","Whistler"],
+  ["colorado","Colorado"],["santa-fe","Santa Fe"]
+];
+
+const galleries = document.getElementById("galleries");
+
+places.forEach(([id,name]) => {
+  const section = document.createElement("section");
+  section.className = "gallery-section";
+  section.id = id;
+  section.innerHTML = `
+    <div class="section-heading">
+      <span class="eyebrow">DESTINATION COLLECTION</span>
+      <h2>${name}</h2>
+      <p>Photographs and stories from ${name}.</p>
+    </div>
+    <div class="gallery-grid"></div>`;
+  const grid = section.querySelector(".gallery-grid");
+  for(let i=1;i<=6;i++) {
+    const tile = document.createElement("button");
+    tile.className = "photo";
+    tile.dataset.caption = `${name} · Photograph ${i}`;
+    tile.innerHTML = `<div class="photo-art">${name.toUpperCase()} · PHOTO ${i}</div>`;
+    grid.appendChild(tile);
+  }
+  galleries.appendChild(section);
+});
+
+const droneGrid = document.getElementById("drone-grid");
+for(let i=1;i<=6;i++) {
+  const tile = document.createElement("button");
+  tile.className = "photo";
+  tile.dataset.caption = `Aerial photograph ${i}`;
+  tile.innerHTML = `<div class="photo-art">AERIAL VIEW · ${i}</div>`;
+  droneGrid.appendChild(tile);
+}
+
+let photos = [];
+let current = 0;
+const lightbox = document.getElementById("lightbox");
+const content = document.getElementById("lightbox-content");
+const caption = document.getElementById("lightbox-caption");
+
+function showPhoto() {
+  const tile = photos[current];
+  content.querySelectorAll("img").forEach(img => img.remove());
+  const img = tile.querySelector("img");
+  if(img) {
+    const enlarged = document.createElement("img");
+    enlarged.src = img.src;
+    enlarged.alt = img.alt;
+    content.insertBefore(enlarged,caption);
+  }
+  caption.textContent = tile.dataset.caption || "Aishall Travel";
+}
+function openPhoto(tile) {
+  photos = Array.from(tile.closest("section").querySelectorAll(".photo"));
+  current = photos.indexOf(tile);
+  showPhoto();
+  lightbox.classList.add("open");
+}
+function closePhoto() {
+  lightbox.classList.remove("open");
+}
+document.addEventListener("click",e => {
+  const tile = e.target.closest(".photo");
+  if(tile) openPhoto(tile);
+});
+document.getElementById("close").onclick = closePhoto;
+document.getElementById("previous").onclick = () => {
+  current = (current - 1 + photos.length) % photos.length;
+  showPhoto();
+};
+document.getElementById("next").onclick = () => {
+  current = (current + 1) % photos.length;
+  showPhoto();
+};
+lightbox.addEventListener("click",e => {
+  if(e.target === lightbox) closePhoto();
+});
+document.addEventListener("keydown",e => {
+  if(e.key === "Escape") closePhoto();
+  if(lightbox.classList.contains("open") && e.key === "ArrowRight")
+    document.getElementById("next").click();
+  if(lightbox.classList.contains("open") && e.key === "ArrowLeft")
+    document.getElementById("previous").click();
+});
+</script>
+</body>
+</html>
