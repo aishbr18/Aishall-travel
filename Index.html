@@ -431,17 +431,31 @@ places.forEach(([id,name]) => {
   const grid = section.querySelector(".gallery-grid");
   if(id === "utah") {
     const images = [
-      ["IMG_1168_Original.jpeg","Utah landscape"],
-      ["IMG_1478.jpeg","Utah desert"],
-      ["IMG_1522_Original.jpeg","Utah scenery"],
-      ["IMG_1553.jpeg","Utah landscape"],
-      ["IMG_1587_Original_SnapseedCopy_SnapseedCopy.jpeg","Utah desert landscape"],
-      ["IMG_1650.jpeg","Utah desert scenery"]
+      ["images/utah/IMG_1168_Original.jpeg","Utah landscape"],
+      ["images/utah/IMG_1478.jpeg","Utah desert"],
+      ["images/utah/IMG_1522_Original.jpeg","Utah scenery"],
+      ["images/utah/IMG_1553.jpeg","Utah landscape"],
+      ["images/utah/IMG_1587_Original_SnapseedCopy_SnapseedCopy.jpeg","Utah desert landscape"],
+      ["images/utah/IMG_1650.jpeg","Utah desert scenery"]
     ];
     images.forEach(([src,alt],i) => {
       const tile = document.createElement("button");
       tile.className = "photo";
       tile.dataset.caption = `Utah · Photograph ${i+1}`;
+      tile.innerHTML = `<img src="./${src}" alt="${alt}" loading="lazy">`;
+      grid.appendChild(tile);
+    });
+  } else if(id === "switzerland") {
+    const images = [
+      ["images/switzerland/IMG_0167_Original.jpeg","Matterhorn above a green alpine meadow"],
+      ["images/switzerland/IMG_9997.jpeg","Swiss glacier and high mountain peak"],
+      ["images/switzerland/IMG_0290_Original_SnapseedCopy.jpeg","Turquoise alpine lake with boats"],
+      ["images/switzerland/IMG_9775_Original.jpeg","Wide glacier and mountain panorama"]
+    ];
+    images.forEach(([src,alt],i) => {
+      const tile = document.createElement("button");
+      tile.className = "photo";
+      tile.dataset.caption = `Switzerland · Photograph ${i+1}`;
       tile.innerHTML = `<img src="./${src}" alt="${alt}" loading="lazy">`;
       grid.appendChild(tile);
     });
